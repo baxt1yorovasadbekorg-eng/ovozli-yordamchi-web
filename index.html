@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A5B">
+<title>Ovozli Yordamchi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Ovozli Yordamchi</h1>
+  <button id="openSettings" class="icon" aria-label="Sozlamalar">⚙️</button>
+</header>
+
+<main id="home">
+  <div id="netState" class="pill"></div>
+  <button id="mic" aria-label="Gapirish"><span>🎤</span></button>
+  <div id="status">Mikrofonni bosing va gapiring</div>
+  <div id="heard"></div>
+  <div id="confirm" hidden>
+    <div id="confirmText"></div>
+    <div class="row"><button id="no" class="ghost">Yo'q</button><button id="yes">Ha</button></div>
+  </div>
+  <form id="typeForm"><input id="typed" placeholder="yoki buyruqni yozing…" autocomplete="off"><button>➤</button></form>
+  <details class="help"><summary>Buyruq namunalari</summary>
+    <ul>
+      <li>Soat yettiga budilnik qo'y · Yetti o'ttizga uyg'ot</li>
+      <li>Besh daqiqaga taymer qo'y</li>
+      <li>Fonarni yoq · Fonarni o'chir</li>
+      <li>Telegramni och · YouTube'ni och</li>
+      <li>Onamga qo'ng'iroq qil (tasdiqlaysiz)</li>
+      <li>Akmalga sms yoz kech qolaman (tasdiqlaysiz)</li>
+      <li>Ovozsiz rejim · Tebranish · Ovozli rejim</li>
+      <li>Yorqinlik ellik foiz · Wi‑Fi'ni yoq · Bluetooth'ni o'chir</li>
+      <li>Ekranni qulfla · Skrinshot ol</li>
+      <li>Soat necha · Batareya qancha</li>
+      <li>Istalgan savol — Gemini o'zbekcha javob beradi</li>
+    </ul>
+  </details>
+  <div id="log"></div>
+</main>
+
+<section id="settings" hidden>
+  <h2>Sozlamalar</h2>
+  <p class="note">Hammasi faqat shu telefonda saqlanadi. Hech kimga yuborilmaydi.</p>
+
+  <label>MacroDroid webhook manzili
+    <input id="s_hook" placeholder="https://trigger.macrodroid.com/…/test" autocomplete="off">
+  </label>
+  <p class="note">MacroDroid'dagi «test» makrosining webhook havolasini to'liq qo'ying, oxiridagi «/test» o'zim olib tashlayman.</p>
+
+  <label>Gemini API kaliti
+    <input id="s_key" type="password" autocomplete="off" placeholder="AIza…">
+  </label>
+  <label>Gemini modeli
+    <input id="s_model" placeholder="gemini-flash-latest">
+  </label>
+
+  <label>Ovozni tanish usuli
+    <select id="s_engine">
+      <option value="auto">Avtomatik (avval Chrome, bo'lmasa Gemini)</option>
+      <option value="browser">Faqat Chrome</option>
+      <option value="gemini">Faqat Gemini (ovozni o'zi tinglaydi)</option>
+    </select>
+  </label>
+  <label class="check"><input id="s_autolisten" type="checkbox"> Ilova ochilishi bilan tinglashni boshlash</label>
+  <label class="check"><input id="s_speak" type="checkbox"> Javobni ovoz chiqarib o'qish</label>
+
+  <label>Tezkor kontaktlar (har qatorda: ism = raqam)
+    <textarea id="s_contacts" rows="4" placeholder="Onam = +998901234567&#10;Akmal = +998..."></textarea>
+  </label>
+  <button id="pickContact" class="ghost" type="button">📇 Telefondan kontakt qo'shish</button>
+
+  <label>Qo'shimcha ilovalar (har qatorda: nom = paket)
+    <textarea id="s_apps" rows="3" placeholder="click = air.com.ssdsoftwaresolutions.clickuz"></textarea>
+  </label>
+
+  <div class="row">
+    <button id="testHook" class="ghost" type="button">🔔 MacroDroid'ni sinash</button>
+    <button id="testGemini" class="ghost" type="button">🧪 Gemini'ni sinash</button>
+  </div>
+  <div class="row"><button id="closeSettings" type="button">💾 Saqlash</button></div>
+</section>
+
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

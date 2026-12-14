@@ -1,0 +1,29 @@
+:root{--bg:#06142e;--card:#0f2550;--accent:#2f80ed;--text:#eef3ff;--muted:#9fb3d9;--ok:#2ecc71;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
+h1{font-size:20px;margin:0}
+h2{margin-top:0}
+button{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#fff}
+button.ghost{background:transparent;border:1px solid #33528f;color:var(--text)}
+button.icon{background:transparent;font-size:22px;padding:6px}
+main,section{padding:8px 16px 24px;max-width:560px;margin:0 auto}
+#mic{display:block;margin:24px auto 16px;width:150px;height:150px;border-radius:50%;font-size:60px;background:radial-gradient(circle at 30% 30%,#4d9bff,#1b5ec7);box-shadow:0 10px 40px #1b5ec766}
+#mic.on{animation:pulse 1.2s infinite;background:radial-gradient(circle at 30% 30%,#ff7b7b,#d63a3a)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff6b6b88}100%{box-shadow:0 0 0 30px #ff6b6b00}}
+#status{text-align:center;font-size:20px;font-weight:600;min-height:28px}
+#heard{text-align:center;color:var(--muted);font-style:italic;min-height:24px;margin:8px 0 16px}
+.pill{width:max-content;margin:0 auto;padding:4px 12px;border-radius:99px;font-size:13px;background:var(--card)}
+#confirm{background:var(--card);border-radius:16px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+#typeForm{display:flex;gap:8px;margin:12px 0}
+#typeForm input{flex:1}
+input,select,textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid #33528f;background:#0a1d40;color:var(--text);margin-top:6px}
+label{display:block;margin:14px 0 0}
+label.check{display:flex;gap:10px;align-items:center}
+label.check input{width:auto;margin:0}
+.note{color:var(--muted);font-size:13px;margin:6px 0}
+.help{margin-top:16px;color:var(--muted)}
+.help li{margin:6px 0}
+#log{margin-top:16px;font-size:13px;color:var(--muted)}
+#log div{padding:6px 0;border-top:1px solid #1d335f}
